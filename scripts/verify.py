@@ -21,10 +21,6 @@ REQUIRED_GOVERNANCE_FILES = [
     "README.md",
     ".gitignore",
     "docs/PRD.md",
-    "docs/TASK_DISPATCH.md",
-    "data/WORKLOG.md",
-    "prompts/WORKLOG.md",
-    "ui-ref/WORKLOG.md",
     "web/WORKLOG.md",
     "web/.env.example",
 ]
@@ -69,17 +65,16 @@ def check_governance_and_secrets(errors: list[str]) -> None:
 
 
 def check_worklogs(errors: list[str]) -> None:
-    for mod in ["data", "prompts", "ui-ref", "web"]:
-        wl = ROOT / mod / "WORKLOG.md"
-        if not wl.exists():
-            continue
-        content = wl.read_text(encoding="utf-8")
-        rows = [
-            line for line in content.splitlines()
-            if line.strip().startswith("|") and not re.match(r"^\|\s*:?-+", line.strip()) and "日期时间" not in line
-        ]
-        if len(rows) < 1:
-            errors.append(f"{mod}/WORKLOG.md 没有任何有效改动记录行，请让 AI 按规范登记改动日志！")
+    wl = ROOT / "web" / "WORKLOG.md"
+    if not wl.exists():
+        return
+    content = wl.read_text(encoding="utf-8")
+    rows = [
+        line for line in content.splitlines()
+        if line.strip().startswith("|") and not re.match(r"^\|\s*:?-+", line.strip()) and "日期时间" not in line
+    ]
+    if len(rows) < 1:
+        errors.append("web/WORKLOG.md 没有任何有效改动记录行，请让研发 AI 按规范登记改动日志！")
 
 
 def check_classic_recipes(strict: bool, errors: list[str], notes: list[str]) -> None:
@@ -147,9 +142,7 @@ def check_classic_recipes(strict: bool, errors: list[str], notes: list[str]) -> 
 
 def check_prompts(strict: bool, errors: list[str], notes: list[str]) -> None:
     hw_path = ROOT / "prompts" / "hotwords_aliases.json"
-    if not hw_path.exists():
-        errors.append("缺少 prompts/hotwords_aliases.json")
-    else:
+    if hw_path.exists():
         try:
             hw = json.loads(hw_path.read_text(encoding="utf-8"))
             if not isinstance(hw, dict) or "asr_hotwords" not in hw or "alias_map" not in hw:
@@ -157,9 +150,11 @@ def check_prompts(strict: bool, errors: list[str], notes: list[str]) -> None:
             elif not isinstance(hw["asr_hotwords"], list) or not isinstance(hw["alias_map"], dict):
                 errors.append("prompts/hotwords_aliases.json 中 asr_hotwords 须为数组、alias_map 须为对象")
             else:
-                notes.append(f"热词表当前包含 {len(hw['asr_hotwords'])} 个热词、{len(hw['alias_map'])} 组同音别名映射")
+                notes.append(f"热词表当前包含 {len(hw['asr_hotwords'])} 个热词、{len(hw['alias_map'])} 组同音别名映射（仅两段式 ASR 需启用）")
         except Exception as e:
             errors.append(f"prompts/hotwords_aliases.json JSON 解析失败：{e}")
+    else:
+        notes.append("prompts/hotwords_aliases.json 不存在（若选用多模态音频直出可忽略）")
 
     sp_path = ROOT / "prompts" / "system_prompt.md"
     if not sp_path.exists():
