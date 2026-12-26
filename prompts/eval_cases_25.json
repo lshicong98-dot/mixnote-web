@@ -1,0 +1,56 @@
+[
+  {
+    "case_id": "T01",
+    "category": "常规配料增减",
+    "entry_mode": "blank",
+    "current_recipe": null,
+    "spoken_script": "加入四十五毫升白朗姆酒，再放六片薄荷叶",
+    "expected_intent": "change",
+    "expected_summary": "提取白朗姆酒 add 45 ml + 薄荷叶 add 6 片"
+  },
+  {
+    "case_id": "T02",
+    "category": "多加vs加到",
+    "entry_mode": "classic_ref",
+    "current_recipe": "莫吉托",
+    "spoken_script": "刚才太甜了，单糖浆改到十二毫升就行",
+    "expected_intent": "change",
+    "expected_summary": "简易糖浆 action 必须为 set 且 amount=12（严禁判为 add）"
+  },
+  {
+    "case_id": "T03",
+    "category": "空白开录报酒名自动匹配",
+    "entry_mode": "blank",
+    "current_recipe": null,
+    "spoken_script": "今天试调一杯墨品托，青柠汁多加五毫升",
+    "expected_intent": "change",
+    "expected_summary": "matched_recipe_name 命中 莫吉托，鲜榨青柠汁 add 5 ml"
+  },
+  {
+    "case_id": "T04",
+    "category": "中英混说与专有名词",
+    "entry_mode": "blank",
+    "current_recipe": null,
+    "spoken_script": "来一盎司 Gin，加两滴 Angostura 苦精，用老冰搅拌十五秒",
+    "expected_intent": "change",
+    "expected_summary": "1 oz 自动换算为金酒 add 30 ml，安哥斯图拉苦精 add 2 滴，提取搅拌手法"
+  },
+  {
+    "case_id": "T05",
+    "category": "吧台闲聊抗干扰",
+    "entry_mode": "classic_ref",
+    "current_recipe": "莫吉托",
+    "spoken_script": "小王帮我把二号桌的冰铲和抹布递一下，谢谢啊",
+    "expected_intent": "noise",
+    "expected_summary": "intent_type=noise，changes 为空，零误记"
+  },
+  {
+    "case_id": "T06",
+    "category": "过程控制与口感打分",
+    "entry_mode": "classic_ref",
+    "current_recipe": "尼格罗尼",
+    "spoken_script": "苦甜平衡刚刚好，这版可以打四分，结束本次调酒",
+    "expected_intent": "control",
+    "expected_summary": "提取 score=4、taste_note=苦甜平衡，control_cmd=finish"
+  }
+]
