@@ -1,0 +1,31 @@
+[
+  {
+    "id": "C01",
+    "name_zh": "莫吉托",
+    "name_en": "Mojito",
+    "base": "朗姆酒",
+    "ingredients": [
+      { "name": "白朗姆酒", "amount": 45, "unit": "ml" },
+      { "name": "鲜榨青柠汁", "amount": 20, "unit": "ml" },
+      { "name": "简易糖浆", "amount": 15, "unit": "ml" },
+      { "name": "薄荷叶", "amount": 6, "unit": "片" },
+      { "name": "苏打水", "amount": null, "unit": "补满" }
+    ],
+    "step": "高球杯｜薄荷与青柠轻压，加碎冰、朗姆与糖浆搅拌，苏打水补满",
+    "image": "01.png"
+  },
+  {
+    "id": "C02",
+    "name_zh": "尼格罗尼",
+    "name_en": "Negroni",
+    "base": "金酒",
+    "ingredients": [
+      { "name": "金酒", "amount": 30, "unit": "ml" },
+      { "name": "金巴利", "amount": 30, "unit": "ml" },
+      { "name": "甜味美思", "amount": 30, "unit": "ml" },
+      { "name": "橙皮", "amount": 1, "unit": "片" }
+    ],
+    "step": "古典杯｜加老冰，倒入三种酒液搅拌均匀，橙皮喷香装饰",
+    "image": "02.png"
+  }
+]
