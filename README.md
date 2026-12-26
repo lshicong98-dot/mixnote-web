@@ -1,60 +1,56 @@
-# 🍸 MixNote 调酒手记（桌面 Web 端 MVP）—— 团队对内研发主仓
+# 🍸 MixNote 调酒手记（桌面 Web 端 MVP）—— 研发总装仓与契约基准
 
-> **仓库定位**：本仓库是我们 5 人小组的 **【对内施工与整车组装主线（`main`）】**，面向下周五路演交付 **「电脑浏览器桌面 Web 端可实操 Demo」**。  
-> *(注：下周五给评委老师看的【对外路演讲解文档】，等周四主线 Demo 合体跑通后在飞书单独出稿，不与本施工仓混放。)*
-
----
-
-## 🔗 一、 仓库全局快速导航（人和 AI 点击即达）
-
-| 区域 | 直达链接 | 负责人 | 说明 |
-| :--- | :--- | :--- | :--- |
-| **🛡️ AI 防乱改最高守则** | [`./CLAUDE.md`](./CLAUDE.md) / [`./AGENTS.md`](./AGENTS.md) | 组长（PM）锁死 | 所有组员的 AI 进场自动读取的最高规矩（禁跨目录乱改 + 强制写改动日志） |
-| **📄 正式产品需求与字段标准** | [`./docs/PRD.md`](./docs/PRD.md) | **李世聪（PM）唯一维护** | **全组唯一需求真相源**：Web 端三页面流程、3 大 JSON 插座定义、模型选型评测标准 |
-| **📋 5 人派活单与 3 分钟验货手册** | [`./docs/TASK_DISPATCH.md`](./docs/TASK_DISPATCH.md) | 李世聪（PM） | 每人具体交付物、6 天倒排会师节点、PM 收到成果后的验货方法 |
-| **🍹 经典配方库与配图抽屉** | [`./data/`](./data/)（含 [`classic_recipes.json`](./data/classic_recipes.json)、[`WORKLOG.md`](./data/WORKLOG.md)） | 数据与音视频专员（剪辑） | 存放 30 款精确 `ml` 经典酒 JSON 与 `images/01.png~30.png` 同风格方形配图 |
-| **🧠 提示词与热词词典抽屉** | [`./prompts/`](./prompts/)（含 [`system_prompt.md`](./prompts/system_prompt.md)、[`hotwords_aliases.json`](./prompts/hotwords_aliases.json)、[`WORKLOG.md`](./prompts/WORKLOG.md)） | AI 策略统筹（训练师） | 存放胜出模型的定稿 System Prompt、调酒同音热词纠错表、25 道标准考题 |
-| **🎨 Web 端视觉样板抽屉** | [`./ui-ref/`](./ui-ref/)（含 [`README.md`](./ui-ref/README.md)、[`WORKLOG.md`](./ui-ref/WORKLOG.md)） | UI 设计师 | 存放桌面 Web 端 3 页面静态高保真视觉样板 HTML/CSS 与配色规范（供研发 AI 吸收样式） |
-| **💻 Web 端正式运行工程抽屉** | [`./web/`](./web/)（含 [`README.md`](./web/README.md)、[`.env.example`](./web/.env.example)、[`WORKLOG.md`](./web/WORKLOG.md)） | 研发工程师（写代码） | 组装 `../data` + `../prompts` + `../ui-ref` 的完整 Web 端前后端可运行工程 |
-| **🔍 自动门禁验货脚本** | [`./scripts/verify.py`](./scripts/verify.py) | 全员 AI 提交前必跑 | 自动校验 JSON 字段契约、`ml` 单位换算、配图完整性、改动日志与密钥防泄漏 |
-
-### 🌐 飞书「小组知识库」同步在线文档（自带左侧悬浮章节目录导航栏）
-- 📘 **【对内 · 飞书云文档】正式产品需求与模型评测方案（PRD v1.0）**：https://my.feishu.cn/wiki/XCWRwOfrii4FG4kvXRucc1iOnS4
-- 📋 **【对内 · 飞书云文档】5 人分工边界、分支规则与 PM 3 分钟验货单**：https://my.feishu.cn/wiki/O6JdwlqdsijfEDkXABvcpmb3nFh
-- 🎤 **【对外 · 飞书云文档】下周五路演讲解文档（产品架构与多模型实证报告）**：https://my.feishu.cn/wiki/JeVWwiF15i8WAFkGUVlcvJ0ZnJb
-- 📊 **【飞书在线表】5 人一人一模型同台选型跑分总表**：`[待训练师建表后粘贴飞书表格链接]`
-- 🎧 **【飞书云盘】25 条吧台「安静 + 嘈杂 BGM」标准测试音频包**：`[待剪辑同学上传后粘贴飞书文件夹链接]`
+> **仓库定位**：
+> - **飞书 1 篇 [《对内 PRD》v1.1](https://my.feishu.cn/wiki/XCWRwOfrii4FG4kvXRucc1iOnS4) 是全组 5 人干活和交货的唯一主战场**（UI、剪辑、AI 训练师直接在飞书对应章节填空/贴链接，**无需折腾 Git**）。
+> - **本 GitHub 仓库是研发主导的「代码总装车间 + JSON 字段契约基准」**——当前仓库内是**规范文档 + 契约模板 + 极少量打样示例**（2 款示例酒、6 句示例测试题、初版 Prompt）；`ui-ref/` 与 `web/` 尚待按 4 步协作节奏装入成品。
 
 ---
 
-## 🤖 二、 组员怎么让自己的 AI 开工？（直接复制对应口令发给你的 AI）
+## 🔗 一、 飞书在线文档 & 仓库快速导航
 
-大家把本仓库拉到本地（或用 Cursor / Claude Code / Trae 打开本文件夹）后，先从 `main` 开出自己的分支，然后**直接复制下面对应的一句话发给你的 AI** 即可：
+### 🌐 飞书「小组知识库」（精简为 1 对内 + 1 对外）
+- 📘 **【对内 · 全组交货主战场】《对内 PRD》调酒手记（MixNote Web 端）v1.1**（含 5 人交付填空位 & 自动目录导航）：
+  https://my.feishu.cn/wiki/XCWRwOfrii4FG4kvXRucc1iOnS4
+- 🎤 **【对外 · 下周五路演讲解文档】MixNote 调酒手记产品架构与多模型实证报告**：
+  https://my.feishu.cn/wiki/JeVWwiF15i8WAFkGUVlcvJ0ZnJb
 
-- **给【剪辑/数据同学】喂给 AI 的口令**：
-  > `请先完整阅读根目录 CLAUDE.md、docs/PRD.md（重点第 5 章）以及 data/README.md。我负责 data/ 目录，请严格按照 data/classic_recipes.json 里的样板格式和 7 个固定字段，帮我扩充生成满 30 款高频经典鸡尾酒数据（所有液体换算为纯数字 ml，做法 ≤35 字），完成后运行 python3 scripts/verify.py 自检，并在 data/WORKLOG.md 顶部记录本次修改。`
+### 📁 仓库目录一览
 
-- **给【AI 训练师同学】喂给 AI 的口令**：
-  > `请先完整阅读根目录 CLAUDE.md、docs/PRD.md（重点第 5.3、6、7 章）以及 prompts/README.md。我负责 prompts/ 目录，请帮我补齐 prompts/eval_cases_25.json 的 25 道吧台测试题、扩充 prompts/hotwords_aliases.json 到 60+ 调酒热词与同音纠错映射，并在选型确定后优化 prompts/system_prompt.md（严禁改动卡扣 3 输出 JSON 字段名），完成后运行 python3 scripts/verify.py 自检，并在 prompts/WORKLOG.md 顶部记录本次修改。`
-
-- **给【UI 设计同学】喂给 AI 的口令**：
-  > `请先完整阅读根目录 CLAUDE.md、docs/PRD.md（重点第 3、4 章桌面 Web 端三页面与三栏记录台布局）以及 ui-ref/README.md。我负责 ui-ref/ 目录，请帮我生成桌面电脑浏览器 Web 端的 3 个核心页面静态高保真视觉样板 HTML/CSS（工具感而非微信聊天气泡，含 8 大基酒胶囊、三栏调酒记录台、5 星评分定稿弹窗与个人库 V1/V2 折叠详情），完成后运行 python3 scripts/verify.py 自检，并在 ui-ref/WORKLOG.md 顶部记录本次修改。`
-
-- **给【研发写代码同学】喂给 AI 的口令**：
-  > `请先完整阅读根目录 CLAUDE.md、docs/PRD.md（重点第 3、4、6.3、8、9 章）以及 web/README.md。我负责 web/ 目录，请在 web/ 下构建免注册登录的桌面 Web 端前后端应用：直接读取 ../data/classic_recipes.json 和 ../prompts/ 下的提示词与热词表，参考 ../ui-ref/ 的视觉样式，实现 /api/voice/parse 后端转发与前端纯函数确定性配料加减合并重算（确保单条撤销、语音撤回与手动改字 100% 同步回滚定稿毫升数），完成后运行 python3 scripts/verify.py 自检，并在 web/WORKLOG.md 顶部记录本次修改。`
-
-- **🔄 当组长在群里通知「PRD 已更新到 `v1.1` / `v1.2`」时，所有人喂给 AI 的增量更新口令**：
-  > `请先拉取主线最新代码（git pull origin main），阅读 docs/PRD.md 最顶部的【变更记录表】最新版本号变更内容，仅针对影响我负责目录的变更点做增量修改（不要乱动已跑通的无关逻辑），跑通 python3 scripts/verify.py 后在我目录的 WORKLOG.md 顶部登记对齐新版本号的修改记录。`
+| 区域 | 直达链接 | 当前状态与说明 |
+| :--- | :--- | :--- |
+| **🛡️ AI 协作守则** | [`./CLAUDE.md`](./CLAUDE.md) / [`./AGENTS.md`](./AGENTS.md) | 保护 PM 管控文件与 3 大 JSON 字段契约、禁提交密钥、禁引海外 CDN |
+| **📄 PRD 与字段契约（同步镜像）** | [`./docs/PRD.md`](./docs/PRD.md) | 与飞书《对内 PRD》v1.1 保持同步，供研发与 AI 本地读取 |
+| **💻 Web 端正式工程目录** | [`./web/`](./web/)（含 [`.env.example`](./web/.env.example)、[`WORKLOG.md`](./web/WORKLOG.md)） | **待研发构建**：组装 `../data` + `../prompts` + `../ui-ref` 的可实操桌面 Web Demo |
+| **🍹 经典配方库与配图** | [`./data/`](./data/)（含 [`classic_recipes.json`](./data/classic_recipes.json)） | 当前内置 **2 款样板**（`C01`、`C02`）；剪辑交满 30 款与配图后同步入库 |
+| **🧠 提示词、考题与热词表** | [`./prompts/`](./prompts/)（含 [`system_prompt.md`](./prompts/system_prompt.md)、[`eval_cases_25.json`](./prompts/eval_cases_25.json)） | 当前内置 **初版 Prompt + 6 句样题**；热词表仅在拍板两段式 ASR 时由 AI 生成 |
+| **🎨 桌面 UI 静态样板** | [`./ui-ref/`](./ui-ref/) | **待 UI 交付后归档**（Figma 稿或静态 HTML/CSS），供研发 AI 参照还原样式 |
+| **🔍 自动门禁校验脚本** | [`./scripts/verify.py`](./scripts/verify.py) | 校验 JSON 契约字段、`ml` 单位、配图完整性、密钥泄漏与海外 CDN |
 
 ---
 
-## 📏 三、 团队文档与分支更新 3 条铁律（全员必守）
+## 🚀 二、 4 步落地协作节奏（怎么不卡壳地跑起来）
 
-1. **需求怎么改（唯一文档 + 版本号账本）**：
-   - 全程**只有唯一一篇 [`./docs/PRD.md`](./docs/PRD.md)**，绝对不建 `PRD_v2.md` 等多份文件。
-   - 需要调整需求或字段时，全员在 5 人群讨论拍板 → **仅由组长（李世聪）**直接在 `docs/PRD.md` 正文删旧换新（保证正文永远是最新有效规则，不留作废旧话干扰 AI），并在 `PRD.md` 最顶部【变更记录表】新增一行 `v1.1 / v1.2` 写清改了哪儿、影响谁，推上 `main` 主线并在群里 `@相关人`。
-2. **分支怎么合（自检绿灯才合入主线）**：
-   - 每人从 `main` 拉自己的分支（不会 Git 命令行的组员可让自己的 AI 代敲 Git 命令，或在跑通 `python3 scripts/verify.py` 后通过 GitHub 网页上传到对应专属目录发起 PR）。
-   - 往 `main` 合并前必须满足两件事：**① `python3 scripts/verify.py` 全绿通过；② 自己目录的 `WORKLOG.md` 已写明本次改动记录**。
-3. **密钥绝不进仓库**：
-   - 任何大模型 / 语音识别的 API Key 只准写在本地 `web/.env`（已被 `.gitignore` 自动屏蔽），绝不允许写进代码提交上 GitHub。
+1. **第 1 步（并行启动）**：UI 先定主色调再做 3 个桌面页；AI 训练师补齐 25 句测试台词发剪辑；研发不等别人，先用仓库现有 2 款示例酒跑通「录音 → 调模型 → JSON → 代码重算」骨架。
+2. **第 2 步（数据与选型）**：剪辑做 30 款酒/图 + 25 条嘈杂音频；全组 5 人用同一套嘈杂音频各测 1 款模型填飞书 `7.4.3`；PM 拍板胜出模型。
+3. **第 3 步（总装合体）**：AI 训练师调优胜出模型终版 Prompt；研发把 UI 页面 + 30 款酒与图 + 胜出模型与 Prompt 装入 `web/` 骨架。
+4. **第 4 步（验收与路演）**：PM 走完 6 步实机验收；剪辑周四录 1080P 一镜到底备份视频；PM 补齐《对外路演》文档。
+
+---
+
+## 🤖 三、 给研发 / 选用 AI 工具同学的开工口令
+
+- **给【研发工程师】（主战仓库，直接复制发给 Cursor / Claude Code）**：
+  > `请先完整阅读根目录 CLAUDE.md、docs/PRD.md（重点第 3、4、6.3、8、9、10 章）以及 web/README.md。我负责在 web/ 下搭建免注册登录的桌面 Web 端 Demo：先直接读取 ../data/classic_recipes.json 的 2 款样板和 ../prompts/ 跑通 /api/voice/parse 与前端纯函数确定性重算（确保撤销/改字 100% 同步更新右栏和定稿），后续再导入飞书收齐的 UI、30 款酒数据与胜出模型 Prompt。严禁改动 JSON 契约字段名、严禁引海外 CDN、严禁把真实 Key 写进代码。完成后运行 python3 scripts/verify.py，并在 web/WORKLOG.md 顶部登记修改。`
+
+- **（可选）若 UI / 剪辑 / 训练师自己习惯用 AI 工具辅助生成飞书交付物**：
+  - **UI**：对照 `docs/PRD.md` 第 3、4 章生成桌面 Web 3 页面静态 HTML/CSS 或设计稿，贴到飞书 `4.3`。
+  - **剪辑**：按 `data/classic_recipes.json` 的 7 个字段和 `ml` 单位规则整理 30 款经典酒（填飞书 `5.4`）。
+  - **AI 训练师**：按 `prompts/eval_cases_25.json` 样板扩充 25 句考题（填飞书 `7.4.1`），胜出后调优 Prompt（填飞书 `6.4`）；仅当拍板两段式 ASR 时让 AI 从 30 款酒一键生成 `prompts/hotwords_aliases.json`。
+
+---
+
+## 📏 四、 文档治理与安全 3 条底线
+
+1. **唯一对内文档**：需求修改只在飞书《对内 PRD》与 `docs/PRD.md` 正文直接更新，并在顶部【变更记录表】新增一行版本号（`v1.2` / `v1.3`），不新建第二份 PRD。
+2. **契约与自检**：研发导入数据和提交代码后，运行 `python3 scripts/verify.py`（最终满 30 款酒+30 图+25 题验收加 `--strict`）全绿通过。
+3. **密钥绝不进仓库**：任何 API Key 只存本机 `web/.env`（已被 `.gitignore` 忽略），严禁写进源码提交 GitHub。
