@@ -3,7 +3,7 @@
 MixNote Web 端 —— GitHub 主线/分支自动化门禁与契约验货脚本
 用法：
   1. 日常分支开发自检：python3 scripts/verify.py
-  2. Day 3+ 完整交付严格验收（强制满 30 款酒 + 30 张图 + 25 道题）：python3 scripts/verify.py --strict
+  2. Day 3+ 完整交付严格验收（强制满 12 款酒 + 12 张图 + 25 道题）：python3 scripts/verify.py --strict
 """
 
 import argparse
@@ -92,8 +92,8 @@ def check_classic_recipes(strict: bool, errors: list[str], notes: list[str]) -> 
         errors.append("data/classic_recipes.json 必须为非空 JSON 数组")
         return
 
-    if strict and len(recipes) < 30:
-        errors.append(f"[严格模式] data/classic_recipes.json 当前仅 {len(recipes)} 款，未满 30 款交付要求")
+    if strict and len(recipes) < 12:
+        errors.append(f"[严格模式] data/classic_recipes.json 当前仅 {len(recipes)} 款，未满 12 款交付要求")
     else:
         notes.append(f"经典鸡尾酒数据当前共 {len(recipes)} 款（字段与 ml 单位校验中）")
 
@@ -195,7 +195,7 @@ def check_web_no_foreign_cdn(errors: list[str]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="MixNote Web 端契约与分支门禁校验")
-    parser.add_argument("--strict", action="store_true", help="开启最终交付严格检查（要求满 30 款酒+配图、25 道考题）")
+    parser.add_argument("--strict", action="store_true", help="开启最终交付严格检查（要求满 12 款酒+配图、25 道考题）")
     args = parser.parse_args()
 
     errors: list[str] = []

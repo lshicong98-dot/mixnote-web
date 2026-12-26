@@ -4,10 +4,11 @@
 # 当前上下文输入变量
 - 当前入口模式：{entry_mode}（"classic_ref" 经典改良 | "personal_ref" 个人旧版改良 | "blank" 空白新建）
 - 当前已挂载基准配方：{current_recipe_json}（若为空白未挂载则为 null）
-- 可自动匹配的已知酒名列表：{known_recipe_names}（含个人库酒名与 30 款经典酒中英文名）
+- 可自动匹配的已知酒名列表：{known_recipe_names}（含个人库酒名与 12 款经典酒中英文名）
 - 调酒术语同音纠错映射表：{alias_map_json}
 
 # 提取与归一规则
+0. 一句话可同时包含改动、评分和指令，changes、score、taste_note、control_cmd 各自独立填写；intent_type 按 change > control > comment > noise 取第一个符合的。
 1. 意图四分流（intent_type）：
    - "change"：涉及配料增减、替换、冰块或调酒手法变更（可同时附带口感或评分）。
    - "comment"：仅评价酸甜苦烈风味或给出 1~5 分评分，无配料变动。
