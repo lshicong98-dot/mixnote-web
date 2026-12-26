@@ -1,0 +1,25 @@
+# Secrets - NEVER commit real API keys
+.env
+.env.*
+!.env.example
+web/.env
+web/.env.*
+!web/.env.example
+
+# macOS / OS
+.DS_Store
+Thumbs.db
+
+# Node / Python / Build artifacts
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.log
+
+# Large raw audio scratch files (keep benchmark audio in Feishu Drive)
+*.wav
+*.flac
