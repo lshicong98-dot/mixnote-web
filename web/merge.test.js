@@ -1,0 +1,11 @@
+const merge=require("./merge.js"),assert=require("assert");
+const base=[{name:"鲜榨青柠汁",amount:20,unit:"ml"},{name:"薄荷叶",amount:6,unit:"片"},{name:"苏打水",amount:null,unit:"补满"}];
+const add=(ingredient,amount,unit,off)=>({ingredient,action:"add",amount,unit,off});
+const get=(logs,n)=>merge(base,logs).find(i=>i.name===n);
+assert.equal(get([add("鲜榨青柠汁",5,"ml")],"鲜榨青柠汁").amount,25);
+assert.equal(get([add("薄荷叶",2,"片")],"薄荷叶").amount,8);
+assert.equal(get([add("苏打水",30,"ml")],"苏打水").unit,"补满");
+assert.ok(get([add("苏打水",30,"ml")],"苏打水").todo);
+assert.equal(get([add("鲜榨青柠汁",5,"ml",true)],"鲜榨青柠汁").amount,20);
+assert.equal(base[0].amount,20);
+console.log("merge ok");
